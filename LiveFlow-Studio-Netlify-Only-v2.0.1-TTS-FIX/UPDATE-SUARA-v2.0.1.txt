@@ -1,0 +1,39 @@
+PERBAIKAN SUARA LIVEFLOW STUDIO v2.0.1
+
+Paket ini memperbaiki tombol Tes Suara / Text-to-Speech.
+
+YANG DIPERBAIKI
+- Bahasa fallback TTS diatur ke Bahasa Indonesia (id-ID).
+- Jika suara pilihan tidak tersedia, aplikasi mencoba suara Indonesia, suara default perangkat, atau suara pertama yang tersedia.
+- Aplikasi tidak lagi menjalankan speechSynthesis.cancel() saat antrean suara sedang kosong.
+- Status di bawah tombol Tes Suara sekarang memberi tahu apakah suara tersedia, mulai diputar, atau gagal.
+- Overlay TTS juga memakai fallback suara dan melanjutkan mesin suara jika sedang paused.
+
+CARA MEMPERBARUI GITHUB YANG SUDAH ADA
+1. Download ZIP v2.0.1 dan Extract All.
+2. Buka repository GitHub yang sudah terhubung ke Netlify.
+3. Klik nama repository paling atas (kembali ke root repository, bukan folder versi v2.0.0).
+4. Klik Add file > Upload files.
+5. Dari folder hasil ekstrak, pilih SEMUA ISI folder proyek: folder netlify, public, scripts, dan file package.json, netlify.toml, README.md, DEPLOY-CEPAT.txt, serta file lainnya. Jangan memilih folder pembungkusnya.
+6. Seret semua isi tersebut ke halaman upload GitHub, lalu klik Commit changes.
+
+PENTING — PENGATURAN NETLIFY
+Karena file proyek v2.0.1 sekarang berada langsung di root repository:
+- Base directory: KOSONGKAN (hapus path folder lama).
+- Build command: npm run build
+- Publish directory: public
+- Node version: 24
+- Biarkan LIVEFLOW_JWT_SECRET yang sudah dibuat tetap tersimpan pada konteks Live app / Production. Jangan kirim atau ubah nilainya.
+
+Setelah commit GitHub dan pengaturan Netlify disimpan, Netlify akan menjalankan deploy baru. Tidak perlu membuat site atau repository baru.
+
+CARA MENGUJI SUARA
+1. Buka website Netlify dan masuk ke akun LiveFlow.
+2. Buka menu Suara & TTS.
+3. Pada Pilihan suara, pilih Suara default perangkat terlebih dahulu.
+4. Klik Tes suara.
+5. Baca pesan status yang muncul tepat di bawah tombol.
+6. Jika status mengatakan mulai diputar tetapi tetap tidak terdengar, periksa volume Windows, Volume Mixer > Google Chrome, dan pastikan tab browser tidak dibisukan.
+
+CATATAN
+TTS ini menggunakan mesin suara browser/perangkat. Suara diputar pada perangkat yang sedang membuka dashboard atau overlay, bukan dari speaker server Netlify. Browser/perangkat harus menyediakan minimal satu suara sistem.
