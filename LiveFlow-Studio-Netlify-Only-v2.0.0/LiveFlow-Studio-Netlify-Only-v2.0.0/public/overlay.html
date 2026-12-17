@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveFlow Overlay</title>
+  <link rel="stylesheet" href="/overlay.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script defer src="/overlay.js"></script>
+</head>
+<body>
+  <main id="screen-mode" class="mode hidden">
+    <div id="alert-stack" class="alert-stack"></div>
+  </main>
+  <main id="goals-mode" class="mode hidden">
+    <div class="goals-stack" id="goals-stack"></div>
+  </main>
+  <main id="chat-mode" class="mode hidden">
+    <div class="chat-stack" id="chat-stack"></div>
+  </main>
+</body>
+</html>

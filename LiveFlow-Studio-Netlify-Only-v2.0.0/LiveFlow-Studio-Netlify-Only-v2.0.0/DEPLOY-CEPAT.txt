@@ -1,0 +1,20 @@
+LIVEFLOW STUDIO v2.0.0 — NETLIFY ONLY
+
+1. Extract ZIP.
+2. Upload the CONTENTS to a new GitHub repository. Files netlify.toml, package.json, public/, and netlify/ must be at repository root.
+3. In Netlify choose Add new project > Import an existing project > GitHub > select the repository.
+4. Before first deploy add Environment Variable:
+   LIVEFLOW_JWT_SECRET = a random secret of at least 32 characters.
+5. Confirm build command: npm run build
+   Publish directory: public
+   Node version: 24
+6. Deploy. Netlify Server Early Access and Netlify Database must be available to the Netlify account/team.
+7. Open https://YOUR-SITE.netlify.app/health and check that ok is true.
+8. Open the main site and register an account.
+
+IMPORTANT:
+- Do not use drag-and-drop static upload. It does not deploy the server or database migration.
+- This version uses Netlify Server + Netlify Database only. No Railway or local PC server.
+- Netlify Server and Database consume Netlify credits. Free use is not unlimited.
+- TikTok uses an unofficial community connector; its uptime is not guaranteed.
+- See README.md for the full deployment guide, Windows PowerShell command to create the secret, usage notes, and limitations.
