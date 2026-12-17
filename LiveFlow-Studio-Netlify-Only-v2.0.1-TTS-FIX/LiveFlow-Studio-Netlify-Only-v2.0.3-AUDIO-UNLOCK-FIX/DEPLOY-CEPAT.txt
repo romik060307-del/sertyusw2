@@ -1,0 +1,38 @@
+LIVEFLOW STUDIO v2.0.2 — NETLIFY ONLY
+
+PEMBARUAN v2.0.2
+- Komentar TikTok membaca payload comment, content, atau text.
+- TTS komentar aktif secara default untuk workspace yang ada dan akun baru.
+- Suara dan alert diteruskan ke dashboard; tidak wajib membuka overlay untuk mendengar dari komputer.
+- Pilihan keluaran suara: Dashboard atau Overlay (OBS / LIVE Studio).
+- Dashboard memunculkan reaksi untuk komentar dan bunyi alert setelah audio browser diaktifkan.
+
+GITHUB & NETLIFY
+1. Ekstrak ZIP ini.
+2. Unggah SEMUA ISI folder ke ROOT repository GitHub (jangan upload folder pembungkus ZIP).
+3. Commit changes.
+4. Netlify yang sudah terhubung akan memulai deploy otomatis.
+5. Jika seluruh file berada di root GitHub, Base directory Netlify harus kosong.
+6. Build command: npm run build
+7. Publish directory: public
+8. Node version: 24
+9. Jangan hapus LIVEFLOW_JWT_SECRET.
+
+SETELAH DEPLOY BERHASIL
+1. Buka dashboard dan login ulang jika diminta.
+2. Buka menu Suara & TTS.
+3. Pastikan sakelar Text-to-Speech dan Bacakan komentar aktif.
+4. Pilih Speaker dashboard.
+5. Klik Aktifkan suara browser satu kali.
+6. Klik Tes suara.
+7. Klik Simpan pengaturan.
+8. Gunakan tombol Simulasi komentar di Beranda untuk memastikan jalur event internal mengeluarkan suara dan reaksi.
+9. Setelah simulasi berhasil, sambungkan TikTok LIVE dan uji komentar sungguhan.
+
+PILIHAN OUTPUT
+- Speaker dashboard: audio keluar dari browser yang membuka dashboard.
+- Overlay siaran: audio diarahkan ke Screen Overlay. Gunakan Screen Overlay sebagai Browser Source di OBS/LIVE Studio dan aktifkan audio pada sumber tersebut.
+
+BATASAN
+- Konektor TikTok bersifat komunitas/tidak resmi. Koneksi terbuka tidak menjamin semua jenis event selalu tersedia; TikTok dapat mengubah protokol.
+- TTS menggunakan mesin suara browser/perangkat. Suara tidak diproduksi oleh server Netlify.

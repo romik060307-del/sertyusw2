@@ -1,0 +1,43 @@
+LIVEFLOW STUDIO v2.0.3 — PERBAIKAN SUARA DAN REAKSI LIVE
+
+PERBAIKAN UTAMA
+- TTS komentar sekarang aktif secara default untuk workspace yang sudah ada maupun akun baru.
+- Keluaran suara default diarahkan ke speaker browser Dashboard; tidak wajib membuka overlay hanya untuk mendengar komentar.
+- Dashboard sekarang menerima event live:speak dan live:alert, selain live:event.
+- Aksi komentar default dibuat agar setiap komentar juga memunculkan reaksi alert pada dashboard.
+- Suara alert default memakai bunyi notifikasi singkat buatan browser jika file MP3 belum diunggah.
+- Pengaturan keluaran suara dapat dipilih: Dashboard atau Overlay (untuk audio di Browser Source OBS/LIVE Studio).
+- Tombol Aktifkan suara browser membantu membuka izin audio Chrome melalui interaksi pengguna.
+- Overlay hanya memainkan audio jika pengguna memilih keluaran Overlay, untuk mencegah suara ganda.
+
+CARA MEMPERBARUI
+1. Ekstrak ZIP.
+2. Buka repository GitHub yang sudah terhubung ke Netlify.
+3. Unggah SEMUA ISI folder proyek v2.0.3 ke ROOT repository (halaman pertama repo), bukan folder pembungkus ZIP.
+4. Commit changes.
+5. Pastikan Base directory Netlify kosong jika semua file berada di root repository.
+6. Build command: npm run build; Publish directory: public; Node version: 24.
+7. Jangan hapus LIVEFLOW_JWT_SECRET yang telah dibuat.
+8. Netlify akan menjalankan deploy setelah commit.
+
+SETELAH DEPLOY BERHASIL
+1. Buka dashboard LiveFlow dan login.
+2. Buka Suara & TTS.
+3. Pilih "Speaker dashboard" untuk mendengar dari komputer yang membuka dashboard.
+4. Pastikan sakelar Text-to-Speech, Bacakan komentar, dan Bacakan nama dan gift aktif.
+5. Klik "Aktifkan suara browser" satu kali.
+6. Klik "Tes suara". Pastikan speaker/volume Chrome tidak dibisukan.
+7. Simpan pengaturan.
+8. Gunakan tombol Simulasi komentar di dashboard untuk menguji jalur event sebelum siaran nyata.
+
+CATATAN
+- Audio Dashboard keluar dari browser yang membuka LiveFlow. Agar suara ikut masuk ke stream OBS, pilih keluaran "Overlay siaran" dan gunakan Screen Overlay sebagai Browser Source dengan audio aktif.
+- TikTok LIVE connector tetap menggunakan konektor komunitas tidak resmi; koneksi sukses tidak menjamin setiap event TikTok akan diteruskan jika layanan/protokol TikTok berubah.
+- Tidak ada pengujian siaran LIVE nyata yang dapat dilakukan dari lingkungan build. Uji Simulasi komentar membantu memverifikasi jalur internal aplikasi.
+
+
+TAMBAHAN v2.0.3
+- Perbaikan pembukaan audio browser menunggu AudioContext benar-benar berstatus running.
+- Bunyi alert menunggu proses resume selesai sebelum memainkan nada.
+- Tombol simulasi event ikut mengaktifkan audio dari interaksi klik.
+- Jika audio diblokir, status diagnostik menjelaskan penyebab yang terlihat oleh browser.
